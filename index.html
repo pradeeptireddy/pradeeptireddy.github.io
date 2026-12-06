@@ -14,25 +14,26 @@
   <style>
     /* ===== COLOR "PAINT BUCKETS": change these to restyle everything ===== */
     :root {
-      --bg: #f3f8f5;          /* pale mint page background */
-      --surface: #ffffff;     /* white cards */
-      --text: #0b1f17;        /* very dark green-black */
-      --muted: #476056;       /* grey-green for secondary text */
-      --border: #d5e6dc;
-      --accent: #047857;      /* emerald green */
-      --accent-soft: #d1fae5; /* light emerald for tags */
-      --coral: #d9480f;   --coral-soft: #ffe4d6;   /* warm orange-red */
-      --gold: #b7791f;    --gold-soft: #fdefc3;    /* golden yellow */
-      --violet: #6d28d9;  --violet-soft: #ede4ff;  /* purple */
-      --highlight: #ffe58a;                        /* yellow highlighter */
+      /* Based on PANTONE 11-4201 "Cloud Dancer", Pantone Color of the Year 2026 */
+      --bg: #f0eee9;          /* Cloud Dancer: soft airy off-white */
+      --surface: #f8f7f4;     /* slightly lighter cards */
+      --text: #2b2a27;        /* soft charcoal "ink" */
+      --muted: #6b665d;       /* warm grey for secondary text */
+      --border: #dcd8cf;
+      --accent: #5b7a5a;      /* sage green */
+      --accent-soft: #e1e8dc;
+      --coral: #b5532f;   --coral-soft: #f3dfd5;   /* terracotta */
+      --gold: #96690f;    --gold-soft: #f1e5c8;    /* ochre */
+      --violet: #6e4a7e;  --violet-soft: #e8dfec;  /* plum */
+      --highlight: #f1dfa0;                        /* soft highlighter */
     }
     /* Automatic dark mode when the visitor's device is set to dark */
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #07130e; --surface: #0e1f18; --text: #ecfdf5; --muted: #9fb8ad;
-        --border: #1a3328; --accent: #34d399; --accent-soft: #0b2c20;
-        --coral: #ff8a5c; --coral-soft: #3a1d12; --gold: #f5c451; --gold-soft: #33280c;
-        --violet: #b197fc; --violet-soft: #241a3d; --highlight: #5c4a0c;
+        --bg: #1c1b19; --surface: #252421; --text: #f0eee9; --muted: #a8a399;
+        --border: #36342f; --accent: #9dbb98; --accent-soft: #283224;
+        --coral: #e8957a; --coral-soft: #3a261e; --gold: #e0b866; --gold-soft: #352c17;
+        --violet: #c4a3d2; --violet-soft: #30253a; --highlight: #5a4c1e;
       }
     }
 
@@ -79,10 +80,9 @@
     .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .btn {
       display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px;
-      background: var(--accent); color: #fff; border: 1px solid var(--accent); cursor: pointer; font-family: inherit;
+      background: var(--text); color: var(--bg); border: 1px solid var(--text); cursor: pointer; font-family: inherit;
     }
-    @media (prefers-color-scheme: dark) { .btn { color: #04201d; } }
-    .btn:hover { text-decoration: none; filter: brightness(1.08); }
+    .btn:hover { text-decoration: none; background: var(--accent); border-color: var(--accent); }
     .btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
     .btn.ghost:hover { border-color: var(--muted); }
 
@@ -132,7 +132,7 @@
     body.plain-mode .tech { display: none; }
     .switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
     .switch button { font: inherit; font-size: 13px; font-weight: 600; border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-    .switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+    .switch button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
     .switch-hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
     /* ===== MORE COLORS: each card / number / section gets its own color via --c ===== */
     .stat, .card, .skill-group, section { --c: var(--accent); --c-soft: var(--accent-soft); }
