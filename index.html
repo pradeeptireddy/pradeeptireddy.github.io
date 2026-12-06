@@ -14,26 +14,28 @@
   <style>
     /* ===== COLOR "PAINT BUCKETS": change these to restyle everything ===== */
     :root {
-      /* Based on PANTONE 11-4201 "Cloud Dancer", Pantone Color of the Year 2026 */
-      --bg: #f0eee9;          /* Cloud Dancer: soft airy off-white */
-      --surface: #f8f7f4;     /* slightly lighter cards */
-      --text: #2b2a27;        /* soft charcoal "ink" */
-      --muted: #6b665d;       /* warm grey for secondary text */
-      --border: #dcd8cf;
-      --accent: #5b7a5a;      /* sage green */
-      --accent-soft: #e1e8dc;
-      --coral: #b5532f;   --coral-soft: #f3dfd5;   /* terracotta */
-      --gold: #96690f;    --gold-soft: #f1e5c8;    /* ochre */
-      --violet: #6e4a7e;  --violet-soft: #e8dfec;  /* plum */
-      --highlight: #f1dfa0;                        /* soft highlighter */
+      /* Based on PANTONE 14-4812 "Aqua Splash", Pantone Color of the Year 2027 */
+      --splash: #86ced1;      /* Aqua Splash itself (approx. from Pantone's swatch) */
+      --bg: #f4fbfb;          /* barely-there aqua white */
+      --surface: #ffffff;     /* white cards */
+      --text: #0f2a2e;        /* deep sea ink */
+      --muted: #4d6b6e;       /* grey-teal for secondary text */
+      --border: #d3e9ea;
+      --accent: #1a7f86;      /* deeper Aqua Splash, readable for buttons & links */
+      --on-accent: #ffffff;   /* text color on top of accent buttons */
+      --accent-soft: #dcf2f2;
+      --coral: #cf5634;   --coral-soft: #fde3da;   /* coral: aqua's opposite */
+      --gold: #9c6c1c;    --gold-soft: #f6ead0;    /* sand */
+      --violet: #3f4fa8;  --violet-soft: #e2e6f7;  /* ocean indigo */
+      --highlight: #bfe6e7;                        /* Aqua Splash highlighter */
     }
     /* Automatic dark mode when the visitor's device is set to dark */
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #1c1b19; --surface: #252421; --text: #f0eee9; --muted: #a8a399;
-        --border: #36342f; --accent: #9dbb98; --accent-soft: #283224;
-        --coral: #e8957a; --coral-soft: #3a261e; --gold: #e0b866; --gold-soft: #352c17;
-        --violet: #c4a3d2; --violet-soft: #30253a; --highlight: #5a4c1e;
+        --bg: #0b1a1c; --surface: #112628; --text: #e8f6f6; --muted: #93b3b5;
+        --border: #1e3a3d; --accent: #86ced1; --on-accent: #062022; --accent-soft: #143537;
+        --coral: #f0957a; --coral-soft: #3a2119; --gold: #e3bb6c; --gold-soft: #33290f;
+        --violet: #9aa6f0; --violet-soft: #1d2346; --highlight: #1f5457;
       }
     }
 
@@ -70,7 +72,7 @@
     /* Highlighter-pen effect */
     mark { background: linear-gradient(transparent 50%, var(--highlight) 50%); color: inherit; padding: 0 2px; }
     .hand { font-family: "Caveat", cursive; font-size: 24px; color: var(--accent); line-height: 1.2; }
-    ::selection { background: var(--accent); color: #fff; }
+    ::selection { background: var(--splash); color: var(--text); }
     h3 { font-size: 18px; }
     .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 12px; }
     .lead { font-size: 20px; color: var(--muted); max-width: 640px; margin-top: 18px; }
@@ -80,9 +82,9 @@
     .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .btn {
       display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px;
-      background: var(--text); color: var(--bg); border: 1px solid var(--text); cursor: pointer; font-family: inherit;
+      background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); cursor: pointer; font-family: inherit;
     }
-    .btn:hover { text-decoration: none; background: var(--accent); border-color: var(--accent); }
+    .btn:hover { text-decoration: none; filter: brightness(1.1); }
     .btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
     .btn.ghost:hover { border-color: var(--muted); }
 
@@ -132,7 +134,7 @@
     body.plain-mode .tech { display: none; }
     .switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
     .switch button { font: inherit; font-size: 13px; font-weight: 600; border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-    .switch button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+    .switch button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
     .switch-hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
     /* ===== MORE COLORS: each card / number / section gets its own color via --c ===== */
     .stat, .card, .skill-group, section { --c: var(--accent); --c-soft: var(--accent-soft); }
@@ -141,6 +143,7 @@
     .stat:nth-child(4), .card:nth-child(3), .skill-group:nth-child(5), #contact { --c: var(--violet); --c-soft: var(--violet-soft); }
     .skill-group:nth-child(6) { --c: var(--accent); --c-soft: var(--accent-soft); }
     .stat { box-shadow: 4px 4px 0 var(--c) !important; }
+    .stat:nth-child(1) { box-shadow: 4px 4px 0 var(--splash) !important; }
     .stat b { color: var(--c) !important; }
     .card { box-shadow: 4px 4px 0 var(--c) !important; }
     .card:hover { box-shadow: 6px 6px 0 var(--c) !important; }
